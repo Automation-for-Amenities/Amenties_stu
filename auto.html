@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#071a36">
+    <title>Automation for Amenities</title>
+    <script>try { if (localStorage.getItem("amenitiesTheme") !== "light") document.documentElement.classList.add("dark-default"); } catch (_) { document.documentElement.classList.add("dark-default"); }</script>
+    <link rel="stylesheet" href="automa.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="dark-mode">
+    <!-- Subtle Living Ambient Backdrop -->
+    <div class="ambient-backdrop" aria-hidden="true">
+        <span class="ambient-orb orb-gold"></span>
+        <span class="ambient-orb orb-navy"></span>
+        <span class="ambient-grid"></span>
+        <span class="galaxy-star-layer" aria-hidden="true"></span>
+    </div>
+
+    <!-- =====================================
+         SECTION 1: LOGIN PAGE
+    ====================================== -->
+    <section id="section1">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-logo">
+                    <img
+                        src="https://ik.imagekit.io/es6uep56h/Automation%20for%20Amenities%20Logo.png"
+                        alt="Automation for Amenities Logo"
+                        class="brand-logo-img"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+                    >
+                    <i class="fa-solid fa-layer-group brand-logo-fallback" style="display: none;"></i>
+                </div>
+                <h1>Welcome Back!</h1>
+                <p>Enter your details to continue</p>
+            </div>
+
+            <form class="login-form" onsubmit="section1Login(event)">
+                <div class="form-group">
+                    <label for="Name">Student Name</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="Name" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="Roll">Roll Number</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-id-card"></i>
+                        <input type="text" id="Roll" placeholder="Enter your roll number" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="Depart">Department</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-building-columns"></i>
+                        <input type="text" id="Depart" placeholder="e.g. Computer Science" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-btn">
+                    <span>Login</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- =====================================
+         SECTION 2: MAIN DASHBOARD
+    ====================================== -->
+    <section id="section2" style="display: none;">
+        <div class="dashboard-layout">
+
+            <!-- Mobile Sidebar Overlay -->
+            <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+            <!-- Left Sidebar -->
+            <aside class="sidebar" aria-label="Primary Navigation">
+                <div class="sidebar-brand" onclick="showDashboard(); closeSidebar();" title="Back to Dashboard Home">
+                    <div class="sidebar-brand-icon">
+                        <img
+                            src="https://ik.imagekit.io/es6uep56h/Automation%20for%20Amenities%20Logo.png"
+                            alt="Automation for Amenities Logo"
+                            class="sidebar-logo-img"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+                        >
+                        <i class="fa-solid fa-layer-group brand-logo-fallback" style="display: none;"></i>
+                    </div>
+                    <div class="sidebar-brand-text">
+                        <strong>Amenities Hub</strong>
+                        <span id="sidebarStudentName">Student Portal</span>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <button type="button" class="sidebar-item" onclick="showFeature('recentActivitySection'); closeSidebar();" title="Recent Activity">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <span>Recent Activity</span>
+                    </button>
+
+                    <button type="button" class="sidebar-item" onclick="showFeature('liveOrderTrackingSection'); closeSidebar();" title="Printing Layout &amp; Order">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Print Order</span>
+                    </button>
+
+                    <button type="button" class="sidebar-item" onclick="showFeature('liveOrderSection'); closeSidebar();" title="Live Order Tracking">
+                        <i class="fa-solid fa-truck-fast"></i>
+                        <span>Live Order</span>
+                    </button>
+
+                    <button type="button" class="sidebar-item" onclick="showFeature('costEstimatorSection'); closeSidebar();" title="Cost Estimator">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>Cost Estimator</span>
+                    </button>
+
+                    <button type="button" class="sidebar-item" onclick="showFeature('campusFileSharingSection'); closeSidebar();" title="Campus File Sharing">
+                        <i class="fa-solid fa-share-nodes"></i>
+                        <span>Campus Files</span>
+                    </button>
+
+                    <button type="button" class="sidebar-item" onclick="showFeature('qrCollectionPassSection'); closeSidebar();" title="QR Collection Pass">
+                        <i class="fa-solid fa-qrcode"></i>
+                        <span>QR Pass</span>
+                    </button>
+
+                    <button type="button" class="sidebar-item" onclick="showFeature('feedbackSection'); closeSidebar();" title="Feedback">
+                        <i class="fa-solid fa-comment-dots"></i>
+                        <span>Feedback</span>
+                    </button>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <button type="button" class="sidebar-item" onclick="toggleTheme(); closeSidebar();" title="Toggle Theme">
+                        <i id="themeIcon" class="fa-solid fa-moon"></i>
+                        <span id="themeText">Dark Mode</span>
+                    </button>
+
+                    <button type="button" class="sidebar-item sidebar-logout" onclick="logoutUser()" title="Logout">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+
+                <!-- Top Bar -->
+                <header class="top-bar">
+                    <div class="top-bar-left">
+                        <button type="button" class="mobile-menu-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu" aria-expanded="false">
+                            <i class="fa-solid fa-bars"></i>
+                        </button>
+                        <div class="top-bar-title">
+                            <span class="top-bar-eyebrow">CAMPUS AMENITIES SYSTEM</span>
+                            <h2>Automation for Amenities</h2>
+                        </div>
+                    </div>
+
+                    <div class="top-bar-right">
+                        <button type="button" class="top-action-btn" onclick="showDashboard()">
+                            <i class="fa-solid fa-house"></i>
+                            <span>Dashboard</span>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- DASHBOARD HOME (#resultSection) -->
+                <div id="resultSection">
+                    <!-- Student Profile Strip -->
+                    <div class="student-banner">
+                        <div class="student-banner-info">
+                            <div class="student-avatar">
+                                <i class="fa-solid fa-user-graduate"></i>
+                            </div>
+                            <div>
+                                <span class="banner-label">LOGGED IN STUDENT</span>
+                                <h3 id="resul_log">Student Name</h3>
+                                <div class="student-meta">
+                                    <span><i class="fa-solid fa-id-badge"></i> Roll: <strong id="resul_log1">-</strong></span>
+                                    <span><i class="fa-solid fa-building-columns"></i> Dept: <strong id="resul_log2">-</strong></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="student-banner-actions">
+                            <button type="button" class="primary-gold-btn" onclick="showFeature('liveOrderTrackingSection')">
+                                <i class="fa-solid fa-print"></i>
+                                <span>New Print Order</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Temporary File Vault Upload Card -->
+                    <div class="vault-upload-card">
+                        <div class="vault-header">
+                            <div>
+                                <span class="section-eyebrow">TEMPORARY FILE VAULT • AUTO-EXPIRES IN 3 HOURS</span>
+                                <h2>Upload Document to Vault</h2>
+                                <p>Supported formats: PDF, DOC, DOCX, PPT, PPTX, TXT, JPG, JPEG, PNG (Max 50 MB)</p>
+                            </div>
+                            <span id="vaultFileCount" class="badge-pill">0 Files</span>
+                        </div>
+
+                        <label for="vaultFileInput" class="vault-dropzone">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <strong>Click to choose files</strong>
+                            <span>or drag and drop documents here to upload to your temporary vault</span>
+                            <input type="file" id="vaultFileInput" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.jpg,.jpeg,.png">
+                        </label>
+
+                        <div id="vaultFileList" class="vault-file-list">
+                            <div class="vault-empty">
+                                <i class="fa-solid fa-folder-open"></i>
+                                <p>No files uploaded yet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- =====================================
+                     FEATURE 1: PRINTING LAYOUT & ORDER
+                ====================================== -->
+                <section id="liveOrderTrackingSection" class="feature-section" style="display: none;">
+                    <div class="section-top-bar">
+                        <div>
+                            <span class="section-eyebrow">PRINTING SERVICE</span>
+                            <h2>Printing Layout &amp; Order</h2>
+                            <p>Preview your uploaded document, select pages, configure layout &amp; print options, and place your order.</p>
+                        </div>
+                        <button type="button" class="back-btn" onclick="showDashboard()">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back to Dashboard</span>
+                        </button>
+                    </div>
+
+                    <div class="live-order-workspace">
+                        <!-- Left: Document Preview -->
+                        <div id="orderPdfPreviewSection" class="pdf-preview-panel" style="display: none;">
+                            <div class="pdf-preview-header">
+                                <div>
+                                    <span class="section-eyebrow">DOCUMENT PREVIEW</span>
+                                    <h3 id="orderPdfPreviewFileName">No document selected</h3>
+                                </div>
+                                <div class="pdf-preview-badges">
+                                    <button type="button" id="showAllPreviewPagesBtn" class="secondary-btn pdf-all-pages-btn" style="display: none;">
+                                        <i class="fa-solid fa-eye"></i>
+                                        <span>Show All Pages</span>
+                                    </button>
+                                    <span class="badge-pill">Detected pages: <strong id="detectedPageCount">--</strong></span>
+                                </div>
+                            </div>
+                            <div id="orderPdfCanvasContainer" class="pdf-canvas-container">
+                                <div class="pdf-render-placeholder">Your uploaded PDF pages will appear here.</div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Create Printing Order Form -->
+                        <div class="order-form-card">
+                            <div class="order-form-header">
+                                <span class="section-eyebrow">NEW REQUEST</span>
+                                <h3>Create Printing Order</h3>
+                            </div>
+
+                            <form id="orderForm">
+                                <div class="order-form-grid">
+                                    <div class="order-field full-width">
+                                        <label for="orderVaultFile">Select Document from Vault</label>
+                                        <select id="orderVaultFile"></select>
+                                        <small id="orderSelectedFileName" class="field-helper">No document selected</small>
+                                        <small id="orderVaultMessage" class="field-helper"></small>
+                                    </div>
+
+                                    <div class="order-field">
+                                        <label for="orderService">Printing Type</label>
+                                        <select id="orderService" required>
+                                            <option value="Black &amp; White" selected>Black &amp; White — ₹2 per page</option>
+                                            <option value="Colour">Colour — ₹10 per page</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="order-field">
+                                        <label for="orderCopies">Number of Copies</label>
+                                        <input type="number" id="orderCopies" min="1" max="500" value="1" required>
+                                    </div>
+
+                                    <div class="order-field">
+                                        <label for="orderSides">Printing Sides</label>
+                                        <select id="orderSides">
+                                            <option value="Single-sided" selected>Single-sided</option>
+                                            <option value="Double-sided">Double-sided</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="order-field">
+                                        <label for="orderOrientation">Orientation</label>
+                                        <select id="orderOrientation">
+                                            <option value="Portrait" selected>Portrait</option>
+                                            <option value="Landscape">Landscape</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="order-field">
+                                        <label for="orderPaperSize">Paper Size</label>
+                                        <select id="orderPaperSize">
+                                            <option value="A4" selected>A4</option>
+                                            <option value="Letter">Letter</option>
+                                            <option value="Legal">Legal</option>
+                                            <option value="A3">A3</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="order-field full-width">
+                                        <label for="orderPageSelection">Pages to Print</label>
+                                        <input type="text" id="orderPageSelection" value="All" placeholder="e.g. All, odd, even, 1,2,3,6,7, or 1-6">
+                                        <small class="field-helper">Accepted: <strong>All</strong>, <strong>odd</strong>, <strong>even</strong>, <strong>1,2,3,6,7</strong>, or <strong>1-6</strong></small>
+                                        <small id="pageSelectionMessage" class="print-page-status"></small>
+                                    </div>
+                                </div>
+
+                                <div class="order-form-actions">
+                                    <button type="button" class="secondary-btn" onclick="showFeature('costEstimatorSection')">
+                                        <i class="fa-solid fa-calculator"></i>
+                                        <span>View Cost Estimate</span>
+                                    </button>
+                                    <button type="submit" class="primary-gold-btn">
+                                        <i class="fa-solid fa-check-circle"></i>
+                                        <span>+ Place Order</span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =====================================
+                     FEATURE 2: LIVE ORDER TRACKING
+                ====================================== -->
+                <section id="liveOrderSection" class="feature-section" style="display: none;">
+                    <div class="section-top-bar">
+                        <div>
+                            <span class="section-eyebrow">LIVE ORDER STATUS</span>
+                            <h2>Live Printing Order</h2>
+                            <p>Look up your order status using your Tracking ID or Order ID.</p>
+                        </div>
+                        <button type="button" class="back-btn" onclick="showDashboard()">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back to Dashboard</span>
+                        </button>
+                    </div>
+
+                    <div class="section-meta-bar">
+                        <span class="badge-pill">Your Orders: <strong id="orderCount">0 Orders</strong></span>
+                    </div>
+
+                    <div id="ordersList" class="orders-list"></div>
+                </section>
+
+                <!-- =====================================
+                     FEATURE 3: COST ESTIMATOR
+                ====================================== -->
+                <section id="costEstimatorSection" class="feature-section" style="display: none;">
+                    <div class="section-top-bar">
+                        <div>
+                            <span class="section-eyebrow">TRANSPARENT PRICING</span>
+                            <h2>Printing Cost Estimator</h2>
+                            <p>View live cost calculations for your active configuration and past orders.</p>
+                        </div>
+                        <button type="button" class="back-btn" onclick="showDashboard()">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back to Dashboard</span>
+                        </button>
+                    </div>
+
+                    <div class="section-meta-bar">
+                        <span class="badge-pill">Order History: <strong id="costOrderCount">0 Orders</strong></span>
+                        <button type="button" id="continueToQrPassButton" class="primary-gold-btn" onclick="continueToQrPass()" disabled>
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span>Continue to QR Pass</span>
+                        </button>
+                    </div>
+
+                    <div id="latestCostSummary"></div>
+
+                    <h3 class="subsection-title">Recent Order Estimates</h3>
+                    <div id="costOrderHistory" class="orders-list"></div>
+                </section>
+
+                <!-- =====================================
+                     FEATURE 4: QR COLLECTION PASS
+                ====================================== -->
+                <section id="qrCollectionPassSection" class="feature-section" style="display: none;">
+                    <div class="section-top-bar">
+                        <div>
+                            <span class="section-eyebrow">QUICK COLLECTION</span>
+                            <h2>QR Collection Pass</h2>
+                            <p>The QR code encodes your Tracking ID, 6-digit Collection Code, file name with extension, and all print settings.</p>
+                        </div>
+                        <button type="button" class="back-btn" onclick="showDashboard()">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back to Dashboard</span>
+                        </button>
+                    </div>
+
+                    <div class="qr-pass-layout">
+                        <div class="qr-controls-card">
+                            <div class="qr-card-icon">
+                                <i class="fa-solid fa-qrcode"></i>
+                            </div>
+                            <h3>Your Digital Collection Pass</h3>
+                            <p>Select an order below to view, download, or print its QR pass.</p>
+
+                            <div class="order-field">
+                                <label for="qrOrderSelect">Choose a Printing Order</label>
+                                <select id="qrOrderSelect"></select>
+                            </div>
+
+                            <div class="qr-pass-actions">
+                                <button type="button" id="printQrPassButton" class="secondary-btn" disabled>
+                                    <i class="fa-solid fa-print"></i>
+                                    <span>Print Pass</span>
+                                </button>
+                                <button type="button" id="downloadQrPassButton" class="primary-gold-btn" disabled>
+                                    <i class="fa-solid fa-download"></i>
+                                    <span>Download Pass</span>
+                                </button>
+                            </div>
+
+                            <hr class="qr-divider">
+
+                            <div class="order-field">
+                                <label for="qrTrackingIdInput">Track Order by Tracking ID or Order ID</label>
+                                <div class="qr-track-row">
+                                    <input type="text" id="qrTrackingIdInput" placeholder="Tracking ID, Order ID or 6-digit code">
+                                    <button type="button" id="qrTrackOrderButton" class="primary-gold-btn">
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                        <span>Track Order</span>
+                                    </button>
+                                </div>
+                                <small id="qrTrackMessage" class="field-helper"></small>
+                            </div>
+                        </div>
+
+                        <div class="qr-ticket-card">
+                            <div class="qr-ticket-top">
+                                <span>AMENITIES CENTRE</span>
+                                <span class="qr-ticket-badge">SECURE COLLECTION QR</span>
+                            </div>
+
+                            <div id="qrCodeContainer" class="qr-code-container">
+                                <div class="qr-placeholder">
+                                    <i class="fa-solid fa-qrcode"></i>
+                                    <p>Your QR code will appear here</p>
+                                </div>
+                            </div>
+
+                            <div class="qr-code-highlight">
+                                <small>TRACKING ID</small>
+                                <strong id="qrPassTrackingId">—</strong>
+                                <span>Order ID: <strong id="qrPassOrderId">—</strong></span>
+                                <span class="qr-collection-code-line">6-Digit Collection Code: <strong id="qrPassCollectionCode">—</strong></span>
+                            </div>
+
+                            <div class="qr-ticket-meta">
+                                <div>
+                                    <small>ORDER ID</small>
+                                    <strong id="qrPassOrderIdMeta">—</strong>
+                                </div>
+                                <div>
+                                    <small>STATUS</small>
+                                    <strong id="qrPassStatus">—</strong>
+                                </div>
+                                <div>
+                                    <small>STUDENT</small>
+                                    <strong id="qrPassStudent">—</strong>
+                                </div>
+                                <div>
+                                    <small>ROLL NUMBER</small>
+                                    <strong id="qrPassRoll">—</strong>
+                                </div>
+                                <div>
+                                    <small>ESTIMATED TOTAL</small>
+                                    <strong id="qrPassTotal">—</strong>
+                                </div>
+                                <div>
+                                    <small>PRINTING TYPE</small>
+                                    <strong id="qrPassPrintType">—</strong>
+                                </div>
+                                <div>
+                                    <small>SIDES &amp; ORIENTATION</small>
+                                    <strong id="qrPassSidesOrientation">—</strong>
+                                </div>
+                                <div>
+                                    <small>PAPER SIZE &amp; COPIES</small>
+                                    <strong id="qrPassPaperCopies">—</strong>
+                                </div>
+                                <div class="full-width">
+                                    <small>PAGES TO PRINT</small>
+                                    <strong id="qrPassPages">—</strong>
+                                </div>
+                                <div class="full-width">
+                                    <small>DOCUMENT (WITH EXTENSION)</small>
+                                    <strong id="qrPassDocument">Place a printing order to generate a pass.</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =====================================
+                     FEATURE 5: CAMPUS FILE SHARING
+                ====================================== -->
+                <section id="campusFileSharingSection" class="feature-section" style="display: none;">
+                    <div class="section-top-bar">
+                        <div>
+                            <span class="section-eyebrow">SHARED RESOURCES</span>
+                            <h2>Campus File Sharing</h2>
+                            <p>Share notes, lab manuals, or assignments with campus peers (expires in 3 hours).</p>
+                        </div>
+                        <button type="button" class="back-btn" onclick="showDashboard()">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back to Dashboard</span>
+                        </button>
+                    </div>
+
+                    <div class="campus-layout">
+                        <form id="campusShareForm" class="campus-share-form">
+                            <h3>Share a New File</h3>
+
+                            <div class="order-field">
+                                <label for="campusFileTitle">Title</label>
+                                <input type="text" id="campusFileTitle" placeholder="e.g. Operating Systems Unit 2 Notes">
+                            </div>
+
+                            <div class="order-field">
+                                <label for="campusFileSubject">Subject / Category</label>
+                                <select id="campusFileSubject">
+                                    <option value="General" selected>General</option>
+                                    <option value="Lecture Notes">Lecture Notes</option>
+                                    <option value="Lab Manual">Lab Manual</option>
+                                    <option value="Question Papers">Question Papers</option>
+                                    <option value="Assignments">Assignments</option>
+                                </select>
+                            </div>
+
+                            <div class="order-field">
+                                <label for="campusFileInput">Choose File</label>
+                                <input type="file" id="campusFileInput" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.jpg,.jpeg,.png" required>
+                            </div>
+
+                            <div class="order-field">
+                                <label for="campusFileDescription">Description (Optional)</label>
+                                <textarea id="campusFileDescription" rows="2" placeholder="Brief note about this file..."></textarea>
+                            </div>
+
+                            <button type="submit" class="primary-gold-btn">
+                                <i class="fa-solid fa-share-nodes"></i>
+                                <span>Share File</span>
+                            </button>
+                        </form>
+
+                        <div class="campus-files-panel">
+                            <h3>Available Shared Files</h3>
+                            <div id="campusSharedFilesList" class="campus-files-list"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- =====================================
+                     FEATURE 6: RECENT ACTIVITY
+                ====================================== -->
+                <section id="recentActivitySection" class="feature-section" style="display: none;">
+                    <div class="section-top-bar">
+                        <div>
+                            <span class="section-eyebrow">ACTIVITY LOG</span>
+                            <h2>Recent Activity</h2>
+                            <p>Your recent actions across the printing and file portal.</p>
+                        </div>
+                        <button type="button" class="back-btn" onclick="showDashboard()">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back to Dashboard</span>
+                        </button>
+                    </div>
+
+                    <div class="section-meta-bar">
+                        <span class="badge-pill">Total Events: <strong id="activityCount">0</strong></span>
+                    </div>
+
+                    <div id="recentActivityList" class="activity-list"></div>
+                </section>
+
+                <!-- =====================================
+                     FEATURE 7: FEEDBACK
+                ====================================== -->
+                <section id="feedbackSection" class="feature-section" style="display: none;">
+                    <div class="section-top-bar">
+                        <div>
+                            <span class="section-eyebrow">YOUR VOICE</span>
+                            <h2>Feedback &amp; Suggestions</h2>
+                            <p>Help us improve printing speed, quality, and campus amenities.</p>
+                        </div>
+                        <button type="button" class="back-btn" onclick="showDashboard()">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span>Back to Dashboard</span>
+                        </button>
+                    </div>
+
+                    <div class="feedback-layout">
+                        <form id="feedbackForm" class="feedback-form-card">
+                            <h3>Submit Feedback</h3>
+
+                            <div class="order-field">
+                                <label for="feedbackCategory">Category</label>
+                                <select id="feedbackCategory">
+                                    <option value="Printing Service" selected>Printing Service</option>
+                                    <option value="Temporary Vault">Temporary Vault</option>
+                                    <option value="QR Collection Pass">QR Collection Pass</option>
+                                    <option value="Campus File Sharing">Campus File Sharing</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="order-field">
+                                <label for="feedbackRating">Rating (1 to 5)</label>
+                                <select id="feedbackRating">
+                                    <option value="5" selected>5 — Excellent</option>
+                                    <option value="4">4 — Good</option>
+                                    <option value="3">3 — Average</option>
+                                    <option value="2">2 — Poor</option>
+                                    <option value="1">1 — Very Poor</option>
+                                </select>
+                            </div>
+
+                            <div class="order-field">
+                                <label for="feedbackMessage">Message</label>
+                                <textarea id="feedbackMessage" rows="4" placeholder="Write your feedback or suggestion..." required></textarea>
+                            </div>
+
+                            <button type="submit" class="primary-gold-btn">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Submit Feedback</span>
+                            </button>
+
+                            <p id="feedbackStatus" class="feedback-status"></p>
+                        </form>
+
+                        <div class="feedback-history-card">
+                            <h3>Submitted Feedback</h3>
+                            <div id="feedbackHistoryList" class="feedback-history-list"></div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="automation.js"></script>
+</body>
+</html>
